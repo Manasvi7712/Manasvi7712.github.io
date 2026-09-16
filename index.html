@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Manasvi Patil | AI, Digital Manufacturing & Supply Chain</title>
+
+  <meta name="description"
+        content="Portfolio of Manasvi Patil — Engineering Management graduate student at USC working across AI, digital manufacturing, supply chain and analytics.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #070b16;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 22px 6%;
+
+      background: rgba(7, 11, 22, 0.72);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .logo {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: #aab2c4;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+
+      padding: 150px 8% 90px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 1050px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      color: #9da8bc;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+
+      margin-bottom: 32px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4de2c5;
+      box-shadow: 0 0 20px rgba(77,226,197,.8);
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      font-size: clamp(60px, 9vw, 130px);
+      line-height: .92;
+      letter-spacing: -.065em;
+      max-width: 1100px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        100deg,
+        #60a5fa,
+        #8b5cf6,
+        #ec4899,
+        #fb7185
+      );
+
+      background-size: 250%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      animation: gradient 7s ease infinite;
+    }
+
+    .hero-description {
+      max-width: 700px;
+      margin-top: 38px;
+
+      color: #aab2c4;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      margin-top: 42px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 15px 23px;
+      border-radius: 100px;
+
+      font-size: 15px;
+      font-weight: 600;
+
+      border: 1px solid rgba(255,255,255,.15);
+      transition: .3s;
+    }
+
+    .button-primary {
+      border: none;
+      background: linear-gradient(100deg,#5577ff,#8b5cf6);
+      box-shadow: 0 10px 40px rgba(99,102,241,.25);
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary:hover {
+      box-shadow: 0 15px 50px rgba(99,102,241,.45);
+    }
+
+    /* BACKGROUND ORBS */
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(3px);
+      opacity: .18;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb-one {
+      width: 420px;
+      height: 420px;
+      right: -100px;
+      top: 100px;
+      background: #6366f1;
+    }
+
+    .orb-two {
+      width: 300px;
+      height: 300px;
+      right: 25%;
+      bottom: -100px;
+      background: #ec4899;
+      animation-delay: -3s;
+    }
+
+    /* COMMON */
+
+    section {
+      padding: 120px 8%;
+    }
+
+    .section-label {
+      color: #818cf8;
+      font-size: 13px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin-top: 12px;
+      font-size: clamp(42px, 6vw, 75px);
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+
+    .section-intro {
+      color: #98a3b8;
+      max-width: 650px;
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* WORK */
+
+    .work {
+      background: #0a0f1d;
+    }
+
+    .projects {
+      margin-top: 75px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: .8fr 1.4fr;
+      gap: 60px;
+
+      padding: 75px 0;
+      border-top: 1px solid rgba(255,255,255,.09);
+    }
+
+    .project-number {
+      color: #6f7b91;
+      font-size: 13px;
+      letter-spacing: .15em;
+      margin-bottom: 20px;
+    }
+
+    .project h3 {
+      font-size: clamp(32px, 4vw, 52px);
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .project-company {
+      color: #8994a9;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    .project-card {
+      border-radius: 30px;
+      padding: clamp(28px,5vw,55px);
+
+      border: 1px solid rgba(255,255,255,.09);
+
+      position: relative;
+      overflow: hidden;
+
+      transition: .4s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(129,140,248,.5);
+    }
+
+    .blue-card {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(79,70,229,.18),
+          rgba(37,99,235,.05)
+        );
+    }
+
+    .orange-card {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(249,115,22,.14),
+          rgba(244,63,94,.04)
+        );
+    }
+
+    .cyan-card {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(6,182,212,.14),
+          rgba(59,130,246,.04)
+        );
+    }
+
+    .purple-card {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(168,85,247,.14),
+          rgba(79,70,229,.04)
+        );
+    }
+
+    .project-summary {
+      font-size: clamp(22px,3vw,35px);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 24px;
+
+      margin-top: 55px;
+    }
+
+    .metric {
+      padding-top: 20px;
+      border-top: 2px solid #6366f1;
+    }
+
+    .orange-card .metric {
+      border-color: #fb7185;
+    }
+
+    .cyan-card .metric {
+      border-color: #22d3ee;
+    }
+
+    .purple-card .metric {
+      border-color: #c084fc;
+    }
+
+    .metric-number {
+      font-size: clamp(35px,5vw,58px);
+      font-weight: 700;
+      letter-spacing: -.05em;
+    }
+
+    .metric-label {
+      margin-top: 7px;
+      color: #929db2;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+
+      margin-top: 38px;
+    }
+
+    .tool {
+      padding: 9px 13px;
+      border-radius: 100px;
+
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.07);
+
+      color: #b9c1cf;
+      font-size: 12px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 30px;
+
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+
+      margin-top: 60px;
+    }
+
+    .about-big {
+      font-size: clamp(35px,5vw,65px);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    .about-copy {
+      color: #9da8bc;
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    .about-copy p + p {
+      margin-top: 25px;
+    }
+
+    /* JOURNEY */
+
+    .journey {
+      margin-top: 90px;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+    }
+
+    .journey-item {
+      padding: 25px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .journey-year {
+      color: #818cf8;
+      font-size: 13px;
+    }
+
+    .journey-title {
+      margin-top: 10px;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .journey-sub {
+      margin-top: 8px;
+      color: #818b9f;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(99,102,241,.18),
+          transparent 55%
+        );
+    }
+
+    .contact h2 {
+      font-size: clamp(48px,8vw,105px);
+      letter-spacing: -.06em;
+      line-height: .95;
+    }
+
+    .contact p {
+      margin: 30px auto 0;
+      color: #9da8bc;
+      font-size: 19px;
+      max-width: 650px;
+      line-height: 1.6;
+    }
+
+    .contact-buttons {
+      margin-top: 40px;
+
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      padding: 35px 8%;
+
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+
+      border-top: 1px solid rgba(255,255,255,.08);
+
+      color: #687386;
+      font-size: 13px;
+    }
+
+    /* SCROLL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition:
+        opacity .8s ease,
+        transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes gradient {
+      0%,100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translate(0,0);
+      }
+
+      50% {
+        transform: translate(-25px,25px);
+      }
+    }
+
+    @keyframes pulse {
+      0%,100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .45;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+
+      nav {
+        padding: 18px 5%;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a:nth-child(2) {
+        display: none;
+      }
+
+      .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      section {
+        padding: 90px 6%;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .journey {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <a href="#" class="logo">MANASVI PATIL</a>
+
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="mailto:manasvip@usc.edu">Contact</a>
+
+      <a
+        href="https://www.linkedin.com/in/manasvi-patil7/"
+        target="_blank"
+        rel="noopener">
+        LinkedIn ↗
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <div class="hero-content">
+
+      <div class="status">
+        <span class="status-dot"></span>
+        USC · CUMMINS · AVAILABLE JAN 2027
+      </div>
+
+      <h1>
+        I turn complex operations into
+        <span class="gradient-text">systems people use.</span>
+      </h1>
+
+      <p class="hero-description">
+        I work at the intersection of
+        <strong>AI, digital manufacturing, supply chain and analytics</strong>
+        — turning operational problems into scalable systems and measurable
+        business impact.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#work" class="button button-primary">
+          Explore my work ↓
+        </a>
+
+        <a
+          href="mailto:manasvip@usc.edu"
+          class="button">
+          Let's talk
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- WORK -->
+
+  <section class="work" id="work">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        Selected Work
+      </div>
+
+      <h2 class="section-title">
+        Work that moved a metric.
+      </h2>
+
+      <p class="section-intro">
+        A selection of work across digital manufacturing, artificial
+        intelligence, supply planning and operational analytics.
+      </p>
+
+    </div>
+
+
+    <div class="projects">
+
+      <!-- PROJECT 1 -->
+
+      <article class="project reveal">
+
+        <div>
+
+          <div class="project-number">
+            01 · AI + MANUFACTURING
+          </div>
+
+          <h3>
+            AI for Manufacturing
+          </h3>
+
+          <p class="project-company">
+            Cummins Inc.<br>
+            Digital Manufacturing · AI & Automation
+          </p>
+
+        </div>
+
+
+        <div class="project-card blue-card">
+
+          <p class="project-summary">
+            Identified an operational gap during a global digital
+            manufacturing rollout and designed an AI-powered solution
+            supporting <strong>500+ Manufacturing and Industrial
+            Engineers.</strong>
+          </p>
+
+
+          <div class="metrics">
+
+            <div class="metric">
+
+              <div class="metric-number">
+                500+
+              </div>
+
+              <div class="metric-label">
+                Manufacturing & Industrial Engineers supported
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                80%
+              </div>
+
+              <div class="metric-label">
+                Processing-time reduction in contingency workflow
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                Global
+              </div>
+
+              <div class="metric-label">
+                Digital manufacturing transformation environment
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="tools">
+
+            <span class="tool">
+              Microsoft Copilot Studio
+            </span>
+
+            <span class="tool">
+              Power Automate
+            </span>
+
+            <span class="tool">
+              DELMIA 3DEXPERIENCE
+            </span>
+
+            <span class="tool">
+              KPI Reporting
+            </span>
+
+            <span class="tool">
+              Process Automation
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 2 -->
+
+      <article class="project reveal">
+
+        <div>
+
+          <div class="project-number">
+            02 · SUPPLY CHAIN
+          </div>
+
+          <h3>
+            Planning With Better Signals
+          </h3>
+
+          <p class="project-company">
+            Blue Star Limited<br>
+            Supply Planning · Forecasting · Analytics
+          </p>
+
+        </div>
+
+
+        <div class="project-card orange-card">
+
+          <p class="project-summary">
+            Used forecasting and analytics to make supply decisions
+            earlier — reducing forecast error, excess ordering and
+            operational risk.
+          </p>
+
+
+          <div class="metrics">
+
+            <div class="metric">
+
+              <div class="metric-number">
+                18→9%
+              </div>
+
+              <div class="metric-label">
+                Forecast error
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                $200K
+              </div>
+
+              <div class="metric-label">
+                Annual over-ordering cost reduction
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                98%
+              </div>
+
+              <div class="metric-label">
+                On-time delivery
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="tools">
+
+            <span class="tool">
+              Python
+            </span>
+
+            <span class="tool">
+              SQL
+            </span>
+
+            <span class="tool">
+              ARIMA
+            </span>
+
+            <span class="tool">
+              SARIMA
+            </span>
+
+            <span class="tool">
+              XGBoost
+            </span>
+
+            <span class="tool">
+              Supply Planning
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 3 -->
+
+      <article class="project reveal">
+
+        <div>
+
+          <div class="project-number">
+            03 · DATA PRODUCT
+          </div>
+
+          <h3>
+            Demand Forecasting Platform
+          </h3>
+
+          <p class="project-company">
+            Analytics Project<br>
+            Forecasting · Inventory Optimization
+          </p>
+
+        </div>
+
+
+        <div class="project-card cyan-card">
+
+          <p class="project-summary">
+            Built a forecasting platform around the decision that comes
+            after the prediction:
+            <strong>what inventory should be where?</strong>
+          </p>
+
+
+          <div class="metrics">
+
+            <div class="metric">
+
+              <div class="metric-number">
+                45
+              </div>
+
+              <div class="metric-label">
+                Distribution nodes analyzed
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                18%
+              </div>
+
+              <div class="metric-label">
+                Fewer stockouts
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                20%
+              </div>
+
+              <div class="metric-label">
+                Fill-rate improvement
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="tools">
+
+            <span class="tool">
+              Python
+            </span>
+
+            <span class="tool">
+              SQL
+            </span>
+
+            <span class="tool">
+              Tableau
+            </span>
+
+            <span class="tool">
+              ARIMA
+            </span>
+
+            <span class="tool">
+              XGBoost
+            </span>
+
+          </div>
+
+
+          <a
+            class="project-link"
+            href="https://github.com/Manasvi7712/supply-chain-demand-forecasting"
+            target="_blank"
+            rel="noopener">
+
+            Explore project on GitHub →
+
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- PROJECT 4 -->
+
+      <article class="project reveal">
+
+        <div>
+
+          <div class="project-number">
+            04 · PROCUREMENT
+          </div>
+
+          <h3>
+            Supplier Intelligence
+          </h3>
+
+          <p class="project-company">
+            Procurement Analytics Project<br>
+            Supplier Evaluation · Decision Support
+          </p>
+
+        </div>
+
+
+        <div class="project-card purple-card">
+
+          <p class="project-summary">
+            Built an analytics system that turns fragmented supplier
+            information into faster, more structured sourcing decisions.
+          </p>
+
+
+          <div class="metrics">
+
+            <div class="metric">
+
+              <div class="metric-number">
+                20+
+              </div>
+
+              <div class="metric-label">
+                Vendors evaluated
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                40%
+              </div>
+
+              <div class="metric-label">
+                Faster assessment process
+              </div>
+
+            </div>
+
+
+            <div class="metric">
+
+              <div class="metric-number">
+                25%
+              </div>
+
+              <div class="metric-label">
+                Sourcing efficiency improvement
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="tools">
+
+            <span class="tool">
+              Python
+            </span>
+
+            <span class="tool">
+              Power BI
+            </span>
+
+            <span class="tool">
+              Tableau
+            </span>
+
+            <span class="tool">
+              Excel
+            </span>
+
+            <span class="tool">
+              SQL
+            </span>
+
+          </div>
+
+
+          <a
+            class="project-link"
+            href="https://github.com/Manasvi7712/supplier-risk-procurement-analytics"
+            target="_blank"
+            rel="noopener">
+
+            Explore project on GitHub →
+
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="section-label reveal">
+      About
+    </div>
+
+
+    <div class="about-grid">
+
+      <div class="about-big reveal">
+
+        Electronics →
+
+        <br>
+
+        Supply Chain →
+
+        <br>
+
+        Digital Manufacturing →
+
+        <br>
+
+        <span class="gradient-text">
+          AI.
+        </span>
+
+      </div>
+
+
+      <div class="about-copy reveal">
+
+        <p>
+          I'm completing my M.S. in Engineering Management at the
+          University of Southern California while working at the
+          intersection of Digital Manufacturing, AI and Automation
+          at Cummins.
+        </p>
+
+        <p>
+          Before that, I worked in supply planning at Blue Star,
+          using forecasting, analytics and operational data to improve
+          real-world supply decisions.
+        </p>
+
+        <p>
+          I'm especially interested in roles where technology,
+          operations and the physical world meet — from product and
+          program management to supply chain, manufacturing technology,
+          analytics and AI transformation.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="journey reveal">
+
+      <div class="journey-item">
+
+        <div class="journey-year">
+          FOUNDATION
+        </div>
+
+        <div class="journey-title">
+          Electronics Engineering
+        </div>
+
+        <div class="journey-sub">
+          Engineering foundation and systems thinking
+        </div>
+
+      </div>
+
+
+      <div class="journey-item">
+
+        <div class="journey-year">
+          2023—2024
+        </div>
+
+        <div class="journey-title">
+          Blue Star
+        </div>
+
+        <div class="journey-sub">
+          Supply planning, forecasting and analytics
+        </div>
+
+      </div>
+
+
+      <div class="journey-item">
+
+        <div class="journey-year">
+          2025—2026
+        </div>
+
+        <div class="journey-title">
+          USC
+        </div>
+
+        <div class="journey-sub">
+          M.S. Engineering Management
+        </div>
+
+      </div>
+
+
+      <div class="journey-item">
+
+        <div class="journey-year">
+          2026
+        </div>
+
+        <div class="journey-title">
+          Cummins
+        </div>
+
+        <div class="journey-sub">
+          Digital Manufacturing, AI & Automation
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        What's next?
+      </div>
+
+      <h2>
+        Let's build something
+        <span class="gradient-text">
+          useful.
+        </span>
+      </h2>
+
+      <p>
+        I'm exploring full-time opportunities beginning January 2027
+        across AI, product & program management, digital manufacturing,
+        supply chain, operations and analytics.
+      </p>
+
+
+      <div class="contact-buttons">
+
+        <a
+          href="mailto:manasvip@usc.edu"
+          class="button button-primary">
+
+          Email me
+
+        </a>
+
+
+        <a
+          href="https://www.linkedin.com/in/manasvi-patil7/"
+          target="_blank"
+          rel="noopener"
+          class="button">
+
+          LinkedIn ↗
+
+        </a>
+
+
+        <a
+          href="https://github.com/Manasvi7712"
+          target="_blank"
+          rel="noopener"
+          class="button">
+
+          GitHub ↗
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+
+    <span>
+      © 2026 Manasvi Patil
+    </span>
+
+    <span>
+      AI · Digital Manufacturing · Supply Chain · Analytics
+    </span>
+
+  </footer>
+
+
+  <script>
+
+    const elements =
+      document.querySelectorAll(".reveal");
+
+
+    const observer =
+      new IntersectionObserver(
+
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+
+              observer.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+
+        {
+          threshold: 0.12
+        }
+
+      );
+
+
+    elements.forEach(element => {
+
+      observer.observe(element);
+
+    });
+
+  </script>
+
+</body>
+</html>
