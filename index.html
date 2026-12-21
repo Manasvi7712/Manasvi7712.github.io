@@ -1175,46 +1175,46 @@
           </article>
 
           <article class="project forecast reveal">
-            <div class="project-type">03 · Analytics Project</div>
+            <div class="project-type">03 · Forecasting Project</div>
 
             <h3>
-              Demand Forecasting Platform
+              Supply Forecast Pipeline
             </h3>
 
             <p class="project-copy">
-              A supply-chain analytics project designed around forecasting
-              demand across distribution nodes and translating model outputs
-              into inventory decisions.
+              Picks the best forecasting model for each SKU, then simulates
+              supplier lead times to show how much safety stock is enough.
+              Built on synthetic data.
             </p>
 
             <div class="project-metrics">
               <div class="metric">
-                <strong>45</strong>
-                <span>Distribution nodes</span>
-              </div>
-
-              <div class="metric">
                 <strong>18%</strong>
-                <span>Fewer stockouts</span>
+                <span>Lower forecast error than a naive baseline</span>
               </div>
 
               <div class="metric">
-                <strong>20%</strong>
-                <span>Fill-rate improvement</span>
+                <strong>7 → 0</strong>
+                <span>SKUs missing 95% service, of 12, once lead-time variance is included</span>
+              </div>
+
+              <div class="metric">
+                <strong>4</strong>
+                <span>Models compared per SKU</span>
               </div>
             </div>
 
             <div class="tags">
               <span class="tag">Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Tableau</span>
-              <span class="tag">ARIMA</span>
+              <span class="tag">SARIMA</span>
               <span class="tag">XGBoost</span>
+              <span class="tag">Airflow</span>
+              <span class="tag">Monte Carlo</span>
             </div>
 
             <a
               class="project-link"
-              href="https://github.com/Manasvi7712/supply-chain-demand-forecasting"
+              href="https://github.com/Manasvi7712/supply-forecast-pipeline"
               target="_blank"
             >
               View project on GitHub ↗
@@ -1222,46 +1222,46 @@
           </article>
 
           <article class="project supplier reveal">
-            <div class="project-type">04 · Procurement Analytics</div>
+            <div class="project-type">04 · Capacity Planning Project</div>
 
             <h3>
-              Supplier Intelligence
+              Storm-Surge Capacity Planner
             </h3>
 
             <p class="project-copy">
-              A vendor-evaluation and procurement analytics system designed to
-              make supplier assessment faster and sourcing decisions easier
-              to compare.
+              Plans production and stock for a product whose demand jumps
+              after storms, building ahead of capacity limits. Built on
+              synthetic data.
             </p>
 
             <div class="project-metrics">
               <div class="metric">
-                <strong>20+</strong>
-                <span>Vendors evaluated</span>
+                <strong>97.1 → 98.7%</strong>
+                <span>Fill rate, for about 20% more inventory</span>
               </div>
 
               <div class="metric">
-                <strong>40%</strong>
-                <span>Faster assessment</span>
+                <strong>500</strong>
+                <span>Storm seasons simulated</span>
               </div>
 
               <div class="metric">
-                <strong>25%</strong>
-                <span>Sourcing efficiency improvement</span>
+                <strong>1,900</strong>
+                <span>Units per week capacity limit</span>
               </div>
             </div>
 
             <div class="tags">
               <span class="tag">Python</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">Tableau</span>
-              <span class="tag">Excel</span>
-              <span class="tag">SQL</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Capacity Planning</span>
+              <span class="tag">Safety Stock</span>
+              <span class="tag">Monte Carlo</span>
             </div>
 
             <a
               class="project-link"
-              href="https://github.com/Manasvi7712/supplier-risk-procurement-analytics"
+              href="https://github.com/Manasvi7712/storm-surge-capacity-planner"
               target="_blank"
             >
               View project on GitHub ↗
